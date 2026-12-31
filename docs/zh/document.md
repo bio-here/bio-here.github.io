@@ -19,5 +19,7 @@
 
 ## 引用数据与反馈问题
 
+[引用软件与下载 BibTeX](./citation.md)
+
 - placecare：[PLACE 数据许可](./project/placecare.md#数据来源与许可) · [引用与反馈](./project/placecare.md#引用与反馈)
 - seq-here：[许可与反馈](./project/seq-here.md#许可与反馈)

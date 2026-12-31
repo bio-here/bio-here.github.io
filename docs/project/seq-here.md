@@ -88,6 +88,8 @@ If the error kind is `AlreadyExists`, choose an unused path before retrying. Leg
 
 ## License and support
 
+[Cite seq-here 0.2.0](../citation.md#seq-here) · <a href="/citations/seq-here-0.2.0.bib" download>Download BibTeX</a>
+
 The software uses the [MIT license](https://github.com/bio-here/seq-here/blob/v0.2.0/LICENSE). When filing an issue, include the release or commit, operating system and a redacted command and error message. Numbered text files are enough to demonstrate a merge issue. Keep your research files private.
 
 Reference: Köster, 2016. [Rust-Bio paper](https://academic.oup.com/bioinformatics/article/32/3/444/1743419). *Bioinformatics* 32(3):444–446.

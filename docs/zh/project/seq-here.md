@@ -88,6 +88,8 @@ fn main() -> io::Result<()> {
 
 ## 许可与反馈
 
+[引用 seq-here 0.2.0](../citation.md#seq-here) · <a href="/citations/seq-here-0.2.0.bib" download>下载 BibTeX</a>
+
 软件使用 [MIT 许可](https://github.com/bio-here/seq-here/blob/v0.2.0/LICENSE)。反馈时请附程序版本或提交、操作系统、已脱敏的命令与错误信息。文件合并问题可以用普通编号文本复现，不必上传原始研究文件。
 
 参考文献：Köster，2016。[Rust-Bio 论文](https://academic.oup.com/bioinformatics/article/32/3/444/1743419)，*Bioinformatics* 32(3):444–446。

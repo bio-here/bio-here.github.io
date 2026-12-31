@@ -19,5 +19,7 @@ These guides cover **placecare 2.0.0** and **seq-here 0.2.0**, released on GitHu
 
 ## Cite data or report a problem
 
+[Cite software and download BibTeX](./citation.md)
+
 - placecare: [PLACE data license](./project/placecare.md#data-source-and-license) · [Citation and support](./project/placecare.md#citation-and-support)
 - seq-here: [License and support](./project/seq-here.md#license-and-support)

@@ -91,6 +91,8 @@ The same credit and data license apply to the PLACE database embedded in the sou
 
 ## Citation and support
 
+[Cite placecare 2.0.0 and the PLACE database](../citation.md#placecare) · <a href="/citations/placecare-2.0.0.bib" download>Download BibTeX</a>
+
 Record the program version, source revision and data digest when citing a run. When filing an issue, include the operating system, command, exit status and a redacted error message.
 
 - Higo et al., 1999. [PLACE database paper](https://doi.org/10.1093/nar/27.1.297). *Nucleic Acids Research* 27(1):297–300.

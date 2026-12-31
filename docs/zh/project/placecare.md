@@ -91,6 +91,8 @@ fn main() {
 
 ## 引用与反馈
 
+[引用 placecare 2.0.0 与 PLACE 数据库](../citation.md#placecare) · <a href="/citations/placecare-2.0.0.bib" download>下载 BibTeX</a>
+
 引用时记录程序版本、源码提交和数据摘要。反馈问题时附操作系统、命令、退出状态和已脱敏的错误信息。
 
 - Higo 等，1999。[PLACE 数据库论文](https://doi.org/10.1093/nar/27.1.297)，*Nucleic Acids Research* 27(1):297–300。

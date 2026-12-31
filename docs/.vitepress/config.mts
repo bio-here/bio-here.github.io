@@ -48,6 +48,7 @@ export default defineConfig({
     nav: [
       { text: 'Projects', link: '/project', activeMatch: '^/project(?:\\.html)?$' },
       { text: 'Docs', link: '/document', activeMatch: '^/(document|project/(placecare|seq-here))' },
+      { text: 'Cite', link: '/citation' },
       { text: 'About', link: '/project/bio-here' },
     ],
     sidebar: [
@@ -55,6 +56,7 @@ export default defineConfig({
       { text: 'Docs', link: '/document', items: [
         { text: 'placecare', link: '/project/placecare' },
         { text: 'seq-here', link: '/project/seq-here' },
+        { text: 'Cite software', link: '/citation' },
       ] },
       { text: 'About Bio-Here', link: '/project/bio-here' },
     ],
@@ -80,6 +82,7 @@ export default defineConfig({
         nav: [
           { text: '项目', link: '/zh/project', activeMatch: '^/zh/project(?:\\.html)?$' },
           { text: '文档', link: '/zh/document', activeMatch: '^/zh/(document|project/(placecare|seq-here))' },
+          { text: '引用', link: '/zh/citation' },
           { text: '关于', link: '/zh/project/bio-here' },
         ],
         sidebar: [
@@ -87,6 +90,7 @@ export default defineConfig({
           { text: '文档', link: '/zh/document', items: [
             { text: 'placecare', link: '/zh/project/placecare' },
             { text: 'seq-here', link: '/zh/project/seq-here' },
+            { text: '软件引用', link: '/zh/citation' },
           ] },
           { text: '关于 Bio-Here', link: '/zh/project/bio-here' },
         ],
