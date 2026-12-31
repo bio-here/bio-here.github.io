@@ -1,2 +1,9 @@
-docs/.vitepress/cache
 node_modules/
+/.vitepress/cache/
+/.vitepress/dist/
+/docs/.vitepress/cache/
+/docs/.vitepress/dist/
+/.site-preview/
+
+# Bun is the only package manager used by the site.
+/package-lock.json

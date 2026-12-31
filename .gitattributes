@@ -1,0 +1,2 @@
+# Bun writes LF on all platforms. Keep the frozen lock identical after checkout.
+/bun.lock text eol=lf

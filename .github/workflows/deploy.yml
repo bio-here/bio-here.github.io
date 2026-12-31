@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, dev]
   pull_request:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions: {}
@@ -23,9 +23,12 @@ jobs:
         with:
           node-version: 22
       - uses: oven-sh/setup-bun@v2
-      - name: Install dependencies
+        with:
+          bun-version-file: package.json
+      - name: Install the locked site dependencies
         run: |
           test -f bun.lock
+          test "bun@$(bun --version)" = "$(node -p "require('./package.json').packageManager")"
           bun install --frozen-lockfile
       - name: Build with VitePress
         run: bun run docs:build --outDir "$RUNNER_TEMP/pages"
