@@ -1,19 +1,15 @@
----
+# Projects
 
----
+## placecare
 
-# About Bio-Here
+Look up plant regulatory element records in a local copy of PLACE. A pattern match alone does not establish regulatory function.
 
-We have written a number of tools and software to suit our needs when doing bioinformatics related work.
-We use `Rust` as our main programming language because of its convenient `Cargo` and active community.
-We can easily write safe and fast software.
+[Read the placecare guide](./project/placecare.md) · [Download a release](https://github.com/bio-here/placecare/releases)
 
-Against this background, ***Bio-Here*** was born, which is a collection of Bio-Here software that is still being refined.
+## seq-here
 
-Below are the programs currently included in Bio-Here:
+Generate file reports, combine files or extract content locally. Rust developers can use the library as `seq_here`.
 
-## Projects
+[Read the seq-here guide](./project/seq-here.md) · [Download a release](https://github.com/bio-here/seq-here/releases)
 
-- [Seq-Here](../zh/project/seq-here.md): A fast tool for processing bio-informatics sequences.
-
-- [Placecare](../zh/project/placecare.md): A tool for searching cis-acting elements using the PLACE database.
+See the [project index](https://github.com/bio-here/bio-here#readme) for maintenance status.

@@ -1,125 +1,100 @@
 import { defineConfig } from 'vitepress'
 
-// https://vitepress.dev/reference/site-config
 export default defineConfig({
   lang: 'en-US',
-  title: "Bio-Here",
+  title: 'Bio-Here',
   base: '/',
-  titleTemplate: "Bio-Here",
-  description: "A series of bioinformatics toolkits",
+  titleTemplate: 'Bio-Here',
+  description: 'Bioinformatics, right here. Open-source bioinformatics tools that researchers and developers can run locally.',
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/brand/favicon.svg' }],
   ],
-
   lastUpdated: true,
   metaChunk: true,
-  ignoreDeadLinks: true,
-    sitemap: {
+  sitemap: {
     hostname: 'https://bio-here.github.io',
   },
-
   themeConfig: {
-        // https://vitepress.dev/reference/default-theme-config
-        i18nRouting: true,
-        logo: "/icon_text.png",
-        search: {
-          provider: 'local',
-          options: {
-            locales: {
-              zh: {
-                translations: {
-                  button: {
-                    buttonText: '搜索',
-                    buttonAriaLabel: '搜索',
-                  },
-                  modal: {
-                    noResultsText: '没有结果',
-                    resetButtonTitle: '重置',
-                    footer: {
-                      selectText: '选择',
-                      navigateText: '切换',
-                      closeText: '关闭',
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        
-        // 默认导航和侧边栏（英文）
-        nav: [
-          { text: 'Home', link: '/' },
-          { text: 'Project', link: '/project' },
-          { text: 'Document', link: '/document' }
-        ],
-    
-        sidebar: [
-          {
-            text: 'Projects',
-            items: [
-              { text: 'Project', link: '/project' },
-              { text: 'Bio-Here', link: '/project/bio-here' },
-              { text: 'Seq-Here', link: '/project/seq-here' },
-              { text: 'Placecare', link: '/project/placecare' },
-            ]
+    i18nRouting: true,
+    logo: {
+      light: '/brand/bio-here.svg',
+      dark: '/brand/bio-here-inverse.svg',
+      alt: '',
+    },
+    search: {
+      provider: 'local',
+      options: {
+        locales: {
+          zh: {
+            translations: {
+              button: {
+                buttonText: '搜索',
+                buttonAriaLabel: '搜索',
+              },
+              modal: {
+                noResultsText: '没有结果',
+                resetButtonTitle: '重置',
+                footer: {
+                  selectText: '选择',
+                  navigateText: '切换',
+                  closeText: '关闭',
+                },
+              },
+            },
           },
-          {
-            text: 'Documents',
-            items: [
-              { text: 'Document', link: '/document' },
-            ]
-          }
-        ],
-        
-        socialLinks: [
-          { icon: 'github', link: 'https://github.com/bio-here' }
-        ],
-    
-        footer: {
-          message: 'Released under the MIT License.',
-          copyright: 'Copyright © 2025-present bio-here'
-        }
+        },
       },
-
+    },
+    nav: [
+      { text: 'Projects', link: '/project', activeMatch: '^/project(?:\\.html)?$' },
+      { text: 'Docs', link: '/document', activeMatch: '^/(document|project/(placecare|seq-here))' },
+      { text: 'About', link: '/project/bio-here' },
+    ],
+    sidebar: [
+      { text: 'Projects', link: '/project' },
+      { text: 'Docs', link: '/document', items: [
+        { text: 'placecare', link: '/project/placecare' },
+        { text: 'seq-here', link: '/project/seq-here' },
+      ] },
+      { text: 'About Bio-Here', link: '/project/bio-here' },
+    ],
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/bio-here' },
+    ],
+    footer: {
+      message: 'Code: MIT. Data licenses apply separately.',
+      copyright: 'Copyright © 2025–present Bio-Here',
+    },
+  },
   locales: {
-
     root: {
       label: 'English',
       lang: 'en',
     },
-    
     zh: {
       label: '简体中文',
       lang: 'zh',
       link: '/zh/',
+      description: 'Bio-Here 为研究者和开发者提供可在本地运行的开源生信工具。',
       themeConfig: {
         nav: [
-          { text: '首页', link: '/zh/' },
-          { text: '项目', link: '/zh/project' },
-          { text: '文档', link: '/zh/document' }
+          { text: '项目', link: '/zh/project', activeMatch: '^/zh/project(?:\\.html)?$' },
+          { text: '文档', link: '/zh/document', activeMatch: '^/zh/(document|project/(placecare|seq-here))' },
+          { text: '关于', link: '/zh/project/bio-here' },
         ],
-        
         sidebar: [
-          {
-            text: '项目',
-            items: [
-              { text: '项目总览', link: '/zh/project' },
-              { text: 'Bio-Here', link: '/zh/project/bio-here' },
-              { text: 'Seq-Here', link: '/zh/project/seq-here' },
-              { text: 'Placecare', link: '/zh/project/placecare' },
-            ]
-          },
-          {
-            text: '文档',
-            items: [
-              { text: '文档总览', link: '/zh/document' },
-            ]
-          }
-        ]
-
-      }
-    }
-  }
-
+          { text: '项目', link: '/zh/project' },
+          { text: '文档', link: '/zh/document', items: [
+            { text: 'placecare', link: '/zh/project/placecare' },
+            { text: 'seq-here', link: '/zh/project/seq-here' },
+          ] },
+          { text: '关于 Bio-Here', link: '/zh/project/bio-here' },
+        ],
+        footer: {
+          message: '代码采用 MIT 许可，数据另有许可。',
+          copyright: 'Copyright © 2025–至今 Bio-Here',
+        },
+      },
+    },
+  },
 })

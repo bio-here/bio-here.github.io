@@ -1,9 +1,23 @@
----
+# Docs
 
----
+These guides cover the unreleased **placecare 2.0.0** and **seq-here 0.2.0** builds. The published versions, placecare 1.1.0 and seq-here 0.1.0, predate these output and file safety changes. Check your installed version’s `--help` for supported options.
 
-# Document
+## Get started
 
-In general, most software documentation is rather short, so we have placed the documentation on their project pages.
+- [Install placecare and check a PLACE record](./project/placecare.md#install-and-check-one-record)
+- [Install seq-here and check your build](./project/seq-here.md#install-and-check-your-build)
 
-If some of the documentation requires additional explanation, we put it here for you to read.
+## Work with files and reports
+
+- placecare: [Choose an output destination](./project/placecare.md#choose-a-lookup-and-destination) · [Read older reports](./project/placecare.md#read-reports-and-older-output)
+- seq-here: [Combine files](./project/seq-here.md#combine-files) · [Check output errors](./project/seq-here.md#destinations-and-errors)
+
+## Use Rust libraries
+
+- [Use the placecare library](./project/placecare.md#use-the-rust-library)
+- [Handle seq-here errors in Rust](./project/seq-here.md#handle-failures-in-rust)
+
+## Cite data or report a problem
+
+- placecare: [PLACE data license](./project/placecare.md#data-source-and-license) · [Citation and support](./project/placecare.md#citation-and-support)
+- seq-here: [License and support](./project/seq-here.md#license-and-support)
