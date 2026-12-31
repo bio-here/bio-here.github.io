@@ -3,178 +3,84 @@ editLink: true
 footer: true
 ---
 
-# seq-here😼
-| [![GitHub](https://img.shields.io/badge/github-bio--here%2Fseq--here-blue.svg?style=for-the-badge)](https://github.com/bio-here/seq-here?style=for-the-badge) | [![Crates.io](https://img.shields.io/crates/v/seq-here.svg?style=for-the-badge)](https://crates.io/crates/seq-here) | [![Documentation](https://img.shields.io/docsrs/seq-here/latest?style=for-the-badge)](https://docs.rs/seq-here) | [![License](https://img.shields.io/crates/l/MIT.svg?style=for-the-badge)]() |
-| --- | --- | --- | --- |
+# <img class="project-symbol" src="/brand/seq-here-avatar.svg" alt="" width="48" height="48"> seq-here
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/bio-here/seq-here)
+`seq-here` 提供本地文件报告、合并和提取功能。命令行名称为 `seq-here`，Rust 库导入名为 `seq_here`。
 
-***seq-here*** 是一个用于生物序列文件处理的快速工具。
+[下载发行版](https://github.com/bio-here/seq-here/releases) · [源码](https://github.com/bio-here/seq-here) · [已发布 API](https://docs.rs/seq-here) · [反馈问题](https://github.com/bio-here/seq-here/issues)
 
-seq-here 提供多种功能用于生物序列文件处理，
-包括获取基本信息、处理序列文件和提取特定序列片段。
+::: warning 版本提示
+本页介绍 [seq-here 0.2.0 开发版](https://github.com/bio-here/seq-here/tree/dev)，尚未发行。已发布的 0.1.0 不具备下述完整的文件保护、CSV 格式和 `try_*` 接口。旧版操作前请保留输入副本。不要把旧版带 `.csv` 扩展名的文本当作新版表格。
+:::
 
-## 安装
+## 安装与检查
 
-你可以使用 cargo 安装 seq-here：
+`cargo install seq-here` 安装已发布版本。在对应源码目录执行 `cargo build --locked` 可构建开发版。下面用 `seq-here` 表示选定的程序，源码版位于 `target/debug/`，Windows 文件名为 `seq-here.exe`。
 
-```shell
-cargo install seq-here
-```
-
-如果你并没有安装Rust工具链，你也可以在 GitHub的Release中 直接下载我们编译后的二进制文件：
-- [release](https://github.com/bio-here/seq-here/release)
-
-> [!Tip]
-> 我们预编译了 Windows 和 Linux 的 amd64版本的程序，如果你想在这些平台之外使用placecare，
-> 最好的方法是通过Rust工具链安装。
-
-或者你可以从源代码构建：
-
-```shell{3,4}
-git clone git@github.com:bio-here/seq-here.git
-cd seq-here
-cargo build --release
-cp target/release/seq-here /usr/local/bin
-
-seq-here --version
-```
-
-### 库集成
-
-你也可以在你的项目中使用 seq-here 的 lib crate ，只需在 Cargo.toml 中添加：
-
-```toml
-[dependencies]
-seq-here = "0.1.0"
-```
-
-## 使用方法
-
-要查看详细的使用信息，可以运行：
-
-```shell
+```sh
 seq-here --help
+seq-here process combine --help
+seq-here info gff --help
 ```
 
-### Info：获取输入序列文件的基本信息
+## 文件合并
 
-```shell
-# Fasta 文件信息
-seq-here info fa your_files.fasta,your_files2.fasta
+准备两个普通文本文件 `first.txt` 和 `second.txt`，选择还不存在的输出名：
 
-# Fastq 文件信息
-seq-here info fq your_files.fastq
-
-# Gff/Gtf 文件信息（暂不支持 Gff2）
-seq-here info gff your_files.gff
-
-# -o, --output：输出方式，默认为 println
-# 3 个选项：println, file, csv
-# 文件将被存放在当前目录
-seq-here info fa your_files.fasta -o file
-
-# 输入一个目录以获取该目录下所有文件的信息
-seq-here info fa your_dir
+```sh
+seq-here process combine first.txt,second.txt -o combined.txt
 ```
 
-### Process：转换或处理传入的序列文件
+结果逐字节保留两个文件的内容。如果第一个文件末尾没有换行，第二个文件就从同一行接着写。命令不会插入分隔符。
 
-```shell
-# 合并文件
-seq-here process combine files_folder
-seq-here process combine file1,file2,file3
+- 显式文件按传入顺序读取，重复输入会重复写入。输入列表用空格或逗号分隔，给参数加引号也不会保留文件名中的逗号。遇到这种文件名，请传入所在目录或使用库的路径列表。
+- 目录在参数所在位置展开，只包含当前层的普通文件，按文件名排序，不按数值排序。
+- 将旧结果放到输入目录之外。程序不会猜测其他文件名是否属于旧结果。
+- 合并必须至少有一个输入文件。空文件是有效输入。库的合并入口接收文件列表，不自动展开目录。
 
-# -o, --output <OutputFile>
-# 输出文件名，如果值是一个目录，则会在该目录中使用默认文件名
-seq-here process combine files_folder -o ./output/all.txt
-```
+## 输出路径和失败状态
 
-### Extract：提取指定的序列片段或文件数据
+| 命令 | 输出约定 |
+| --- | --- |
+| `process combine` | `-o` 接受新文件名或已有目录。默认文件名 `combined`。 |
+| `extract segment` | `-o` 同上。默认文件名 `id_extracted_segment`。 |
+| `extract explain` | `-o` 指定目录，默认为 `anno_extracted_segment`。同批输出不能重名。 |
+| `info` | `-o` 或 `--output-type` 选择 `println`、`file`、`csv`。默认显示在终端。文件名固定为当前目录中的 `info_fetch.txt` 或 `info_fetch.csv`。 |
 
-```shell
-# 按 ID 提取序列片段
-seq-here extract segment input.fasta --file sequence_id.txt
-seq-here extract segment input.fasta --str GhID00000001
+已有目标不会被覆盖。单文件命令把尚不存在的无扩展名路径当作新文件，父目录必须存在。遇到错误先检查退出状态和标准错误。批量输出会先检查冲突，再逐个发布完整文件。若最后一步出现并发冲突，前面已经完成的文件可能保留。
 
-# 按位置提取序列的特定部分（基于0的坐标）
-seq-here extract segment input.fasta --str GhID00000001 --start 100 --end 200
-seq-here extract segment input.fasta --file ids.txt --start 50 --end 150
+## CSV 字段
 
-# 按给定的注释文件提取序列
-seq-here extract explain --seq input.fasta --gff input.anno.gff -o output_path.fasta
+维护版将表头写入第一行。表格使用 UTF-8 和逗号分隔，不附终端标题和小计。每个输入文件的行都带有 `file` 字段。用 CSV 读取器解析引号和字段内换行，不要按逗号直接切割。
 
-# 仅从注释中提取特定特征类型
-seq-here extract explain --seq input.fasta --gff input.anno.gff --type CDS,gene,mRNA -o output_path
-```
+| 子命令 | 列名，按文件顺序 | 每行表示 |
+| --- | --- | --- |
+| `info fa` | `file,id,seq_type,description,length,gc_content` | 一条记录。缺失说明为空字段。 |
+| `info fq` | `file,id,description,length,quality_length` | 一条记录。`quality_length` 是长度，不是平均分。 |
+| `info gff` | `file,field,value,count` | 一个文件中某字段的一个取值及其计数。按字段分别统计，不能跨字段求和。 |
 
-## 库函数
+`file` 是输入路径。空文件不产生数据行。`gc_content` 以两位小数显示，不是百分数。分类表按 `seq_id`、`source`、`feature_type`、`score`、`strand` 的顺序输出。当前 `score` 列只汇总可表示为无符号整数的值，其余与缺失值合并为空字段，不能用这份报告还原原始分数。
 
-seq-here 提供了用于不同目的的三个主要模块：
+`info gff --type` 接受 `gff3`（默认）和 `gtf`，不接受 `gff2`。这里的文件格式选项与 `extract explain --type` 的筛选选项不同。
 
-1. **info**：获取输入序列文件的基本信息
-2. **process**：处理传入的序列文件
-3. **extract**：提取指定的序列片段或文件数据
+## 在 Rust 中处理失败
 
-### Info 模块示例
+在使用维护版 `seq-here` 依赖的项目里，优先调用返回 `std::io::Result` 的 `try_*` 文件接口。以下示例与命令行示例使用相同的输入，输出到另一个新文件。
 
 ```rust
-use seq_here::info::{self, InfoOutput};
-use std::path::{Path, PathBuf};
+use seq_here::process::ConvertCombine;
+use std::io;
 
-let paths = vec![PathBuf::from("tests/test.fa")];
-info::InfoFa::by_println(paths.clone());
-info::InfoFa::by_file(paths);
+fn main() -> io::Result<()> {
+    let files = vec!["first.txt".into(), "second.txt".into()];
+    ConvertCombine::try_combine_all(files, "via-library.txt".into())
+}
 ```
 
-### Process 模块示例
+`AlreadyExists` 表示目标已存在。换用新路径后重试。旧的无返回值入口不能让调用者可靠判断失败。用 `cargo doc --no-deps` 查阅当前源码对应的 API。
 
-```rust
-use seq_here::process::{self};
-use std::path::PathBuf;
+## 许可与反馈
 
-// 将多个文件合并成一个
-let input_files = vec![PathBuf::from("file1.txt"), PathBuf::from("file2.txt")];
-let output_file = PathBuf::from("combined.txt");
-seq_here::process::ConvertCombine::combine_all(input_files, output_file);
-```
+软件使用 [MIT 许可](https://github.com/bio-here/seq-here/blob/main/LICENSE)。反馈时请附程序版本或提交、操作系统、已脱敏的命令与错误信息。文件合并问题可以用普通编号文本复现，不必上传原始研究文件。
 
-### Extract 模块示例
-
-```rust
-use seq_here::extract::{ExtractSegment, ExtractExplain};
-use std::path::PathBuf;
-
-// 按 ID 提取序列
-let input_files = vec![PathBuf::from("sequence.fasta")];
-let output_file = PathBuf::from("extracted.fasta");
-let id = "sequence_id".to_string();
-
-// 提取匹配 ID 的完整序列
-ExtractSegment::extract_id(input_files.clone(), id.clone(), output_file.clone(), None, None);
-
-// 从序列中提取特定片段（位置10到50）
-ExtractSegment::extract_id(input_files, id, output_file, Some(10), Some(50));
-
-// 从注释文件中提取特征
-let seq_files = vec![PathBuf::from("genome.fasta")];
-let anno_files = vec![PathBuf::from("annotations.gff")];
-let output_dir = PathBuf::from("extracted_features");
-
-// 提取所有注释特征
-ExtractExplain::extract(seq_files.clone(), anno_files.clone(), output_dir.clone(), None);
-
-// 只提取 CDS 和基因特征
-let feature_types = Some(vec!["CDS".to_string(), "gene".to_string()]);
-ExtractExplain::extract(seq_files, anno_files, output_dir, feature_types);
-```
-
-## 提示
-
-### 引用
-
-如果您的文章使用了本软件，也即使用了本软件使用的库，那么请引用以下文章：
-
-> - [Rust-Bio](https://academic.oup.com/bioinformatics/article/32/3/444/1743419?login=false)
->
-> Köster, J. (2016). Rust-Bio: a fast and safe bioinformatics library. Bioinformatics, 32(3), 444-446.
+参考文献：Köster，2016。[Rust-Bio 论文](https://academic.oup.com/bioinformatics/article/32/3/444/1743419)，*Bioinformatics* 32(3):444–446。

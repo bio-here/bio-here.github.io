@@ -1,19 +1,15 @@
----
+# 项目
 
----
+## placecare
 
-# 关于Bio-Here
+在本地查阅 PLACE 数据库中的植物调控元件条目。仅凭模式匹配不能确认调控功能。
 
-我们在进行生物信息学相关的工作时，根据自己的需要编写了一些工具软件。
-我们使用 `Rust` 作为主要的编程语言，因为它方便的 `Cargo` 和活跃的社区，
-我们能很方便地编写出安全快速的软件。
+[查看 placecare 手册](./project/placecare.md) · [下载发行版](https://github.com/bio-here/placecare/releases)
 
-这样的背景下，***Bio-Here*** 诞生了，它是一个生信软件的集合，目前还在完善中。
+## seq-here
 
-以下是 Bio-Here 目前包含的项目：
+在本地生成文件报告、合并文件或提取内容。Rust 开发者可通过 `seq_here` 引入库。
 
-## 项目
+[查看 seq-here 手册](./project/seq-here.md) · [下载发行版](https://github.com/bio-here/seq-here/releases)
 
-- [Seq-Here](../zh/project/seq-here.md): 一款快速的生信序列处理工具。
-
-- [Placecare](../zh/project/placecare.md): 一款使用PLACE数据库搜索顺式作用元件的工具。
+各工具的维护状态见[项目索引](https://github.com/bio-here/bio-here#readme)。

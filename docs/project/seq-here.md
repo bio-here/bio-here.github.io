@@ -3,177 +3,84 @@ editLink: true
 footer: true
 ---
 
-# seq-here😼
-| [![GitHub](https://img.shields.io/badge/github-bio--here%2Fseq--here-blue.svg?style=for-the-badge)](https://github.com/bio-here/seq-here?style=for-the-badge) | [![Crates.io](https://img.shields.io/crates/v/seq-here.svg?style=for-the-badge)](https://crates.io/crates/seq-here) | [![Documentation](https://img.shields.io/docsrs/seq-here/latest?style=for-the-badge)](https://docs.rs/seq-here) | [![License](https://img.shields.io/crates/l/MIT.svg?style=for-the-badge)]() |
-| --- | --- | --- | --- |
+# <img class="project-symbol" src="/brand/seq-here-avatar.svg" alt="" width="48" height="48"> seq-here
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/bio-here/seq-here)
+`seq-here` provides local file reports, concatenation and extraction. The executable is `seq-here`. Rust code imports the library as `seq_here`.
 
-***seq-here*** is a fast tool for bio-sequence file processing.
+[Download a release](https://github.com/bio-here/seq-here/releases) · [Source](https://github.com/bio-here/seq-here) · [Published API](https://docs.rs/seq-here) · [Report a problem](https://github.com/bio-here/seq-here/issues)
 
-seq-here provides multiple functions for bio-sequence file processing,
- including obtaining basic information, processing sequence files, and extracting specific sequence segments.
+::: warning Check your version
+This guide describes the unreleased [seq-here 0.2.0 development build](https://github.com/bio-here/seq-here/tree/dev). Release 0.1.0 predates the file protections, CSV format and `try_*` interfaces below. Keep copies of your inputs when using older releases. Old text reports named `.csv` do not have the new table format.
+:::
 
-## Installation
+## Install and check your build
 
-You can install seq-here using cargo:
+`cargo install seq-here` installs the published release. Run `cargo build --locked` in the source directory to try a development build instead. The examples use `seq-here` for the chosen executable. The local build is in `target/debug/`, named `seq-here.exe` on Windows.
 
-```shell
-cargo install seq-here
-```
-
-If you haven't installed the Rust toolchain, you can also download our pre-compiled binary files directly from GitHub Release:
-- [Release](https://github.com/bio-here/seq-here/release)
-
-> [!Tip]
-> We have pre-compiled programs for Windows and Linux amd64 versions. If you want to use placecare on other platforms,
-> the best approach is to install it through the Rust toolchain.
-
-Or you can build it from source:
-
-```shell{3,4}
-git clone git@github.com:bio-here/seq-here.git
-cd seq-here
-cargo build --release
-cp target/release/seq-here /usr/local/bin
-
-seq-here --version
-```
-
-### Library Integration
-
-You can also use seq-here as a library in your project by adding the following to your Cargo.toml:
-
-```toml
-[dependencies]
-seq-here = "0.1.0"
-```
-
-## Usage
-
-To see detailed usage information, you can run:
-
-```shell
+```sh
 seq-here --help
+seq-here process combine --help
+seq-here info gff --help
 ```
 
-### Info: Get basic information about the input sequence file(s)
+## Combine files
 
-```shell
-# Fasta file information
-seq-here info fa your_files.fasta,your_files2.fasta
+Prepare two ordinary text files named `first.txt` and `second.txt`. Choose an unused output name:
 
-# Fastq file information
-seq-here info fq your_files.fastq
-
-# Gff/Gtf file information, Gff2 not supported yet
-seq-here info gff your_files.gff
-
-# -o, --output: output method, default is println
-# 3 options: println, file, csv
-# The file will be put in the current directory
-seq-here info fa your_files.fasta -o file
-
-# Input a directory to get all files information below the directory
-seq-here info fa your_dir
+```sh
+seq-here process combine first.txt,second.txt -o combined.txt
 ```
 
-### Process: Convert or process incoming sequence file(s)
+The result preserves every byte. If the first file has no final newline, the second file continues on the same line. The command inserts no separators.
 
-```shell
-# Combine files
-seq-here process combine files_folder
-seq-here process combine file1,file2,file3
+- Explicit files keep their argument order, including repeats. Separate inputs with spaces or commas. Shell quoting does not stop the CLI from splitting on commas. For file names containing commas, pass the directory or use the library's list of paths.
+- Each directory expands in place to its immediate regular files, sorted by name rather than numeric value.
+- Keep previous results outside the input directory. The tool cannot identify unrelated files as old outputs.
+- Supply at least one file. Empty files are valid. The library merge method accepts individual files and does not expand directories.
 
-# -o, --output <OutputFile>
-# Output file name, if value is a directory, it would use default file_name in the directory
-seq-here process combine files_folder -o ./output/all.txt
-```
+## Destinations and errors
 
-### Extract: Extract specified sequence segment or file data
+| Command | Output rules |
+| --- | --- |
+| `process combine` | `-o` accepts a new file name or existing directory. Default name: `combined`. |
+| `extract segment` | Same path rules. Default name: `id_extracted_segment`. |
+| `extract explain` | `-o` names a directory, defaulting to `anno_extracted_segment`. Each output in the batch must have a distinct name. |
+| `info` | `-o` or `--output-type` selects `println` (default), `file` or `csv`. Files use `info_fetch.txt` or `info_fetch.csv` in the current directory. |
 
-```shell
-# Extract a sequence segment by id
-seq-here extract segment input.fasta --file sequence_id.txt
-seq-here extract segment input.fasta --str GhID00000001
+Existing destinations are not replaced. Single-file commands treat a new path without an extension as a file. Its parent directory must exist. Check the exit status and standard error when something fails. Batch output checks for conflicts first, then publishes complete files one by one. A late conflict can leave earlier completed files in place.
 
-# Extract a specific portion of a sequence by position (0-based coordinates)
-seq-here extract segment input.fasta --str GhID00000001 --start 100 --end 200
-seq-here extract segment input.fasta --file ids.txt --start 50 --end 150
+## CSV reference
 
-# Extract sequences by given annotation file
-seq-here extract explain --seq input.fasta --gff input.anno.gff -o output_path.fasta
+Development builds write one header row in UTF-8 comma-separated output, without terminal headings or summaries. Each row identifies its source in `file`. Use a CSV reader for quoted fields and embedded newlines rather than splitting on commas.
 
-# Extract only specific feature types from annotations
-seq-here extract explain --seq input.fasta --gff input.anno.gff --type CDS,gene,mRNA -o output_path
-```
+| Subcommand | Columns in order | Row meaning |
+| --- | --- | --- |
+| `info fa` | `file,id,seq_type,description,length,gc_content` | One record. Missing descriptions use an empty field. |
+| `info fq` | `file,id,description,length,quality_length` | One record. `quality_length` is a length, not a mean score. |
+| `info gff` | `file,field,value,count` | One value and its frequency per field and file. Do not sum across fields. |
 
-## Library Functions
+`file` is the input path. Empty files contribute no data rows. `gc_content` uses two decimal places, not a percentage. The count table lists `seq_id`, `source`, `feature_type`, `score` and `strand` in that order. The current `score` summary groups values that cannot be represented as unsigned integers with missing values in the empty bucket. Do not use this report to reconstruct the original scores.
 
-There are 3 modules in seq-here for different purposes:
+`info gff --type` accepts `gff3` (default) and `gtf`, not `gff2`. This format option differs from the filter named `--type` under `extract explain`.
 
-1. **info**: Get basic information about the input sequence file(s)
-2. **process**: Process incoming sequence file(s)
-3. **extract**: Extract specified sequence segment or file data
+## Handle failures in Rust
 
-### Info Module Example
+With the development version of `seq-here` as a dependency, use the fallible `try_*` file APIs that return `std::io::Result`. This example uses the same inputs as the command above but writes a different file.
 
 ```rust
-use seq_here::info::{self, InfoOutput};
-use std::path::{Path, PathBuf};
+use seq_here::process::ConvertCombine;
+use std::io;
 
-let paths = vec![PathBuf::from("tests/test.fa")];
-info::InfoFa::by_println(paths.clone());
-info::InfoFa::by_file(paths);
+fn main() -> io::Result<()> {
+    let files = vec!["first.txt".into(), "second.txt".into()];
+    ConvertCombine::try_combine_all(files, "via-library.txt".into())
+}
 ```
 
-### Process Module Example
+If the error kind is `AlreadyExists`, choose an unused path before retrying. Legacy methods that return `()` cannot reliably report failures to a caller. Run `cargo doc --no-deps` to read the API for your checkout.
 
-```rust
-use seq_here::process::{self};
-use std::path::PathBuf;
+## License and support
 
-// Combine multiple files into one
-let input_files = vec![PathBuf::from("file1.txt"), PathBuf::from("file2.txt")];
-let output_file = PathBuf::from("combined.txt");
-seq_here::process::ConvertCombine::combine_all(input_files, output_file);
-```
+The software uses the [MIT license](https://github.com/bio-here/seq-here/blob/main/LICENSE). When filing an issue, include the release or commit, operating system and a redacted command and error message. Numbered text files are enough to demonstrate a merge issue. Keep your research files private.
 
-### Extract Module Example
-
-```rust
-use seq_here::extract::{ExtractSegment, ExtractExplain};
-use std::path::PathBuf;
-
-// Extract sequence by ID
-let input_files = vec![PathBuf::from("sequence.fasta")];
-let output_file = PathBuf::from("extracted.fasta");
-let id = "sequence_id".to_string();
-
-// Extract full sequence matching the ID
-ExtractSegment::extract_id(input_files.clone(), id.clone(), output_file.clone(), None, None);
-
-// Extract a specific segment (positions 10 to 50) from the sequence
-ExtractSegment::extract_id(input_files, id, output_file, Some(10), Some(50));
-
-// Extract features from annotation files
-let seq_files = vec![PathBuf::from("genome.fasta")];
-let anno_files = vec![PathBuf::from("annotations.gff")];
-let output_dir = PathBuf::from("extracted_features");
-
-// Extract all annotated features
-ExtractExplain::extract(seq_files.clone(), anno_files.clone(), output_dir.clone(), None);
-
-// Extract only CDS and gene features
-let feature_types = Some(vec!["CDS".to_string(), "gene".to_string()]);
-ExtractExplain::extract(seq_files, anno_files, output_dir, feature_types);
-```
-
-## Tips
-
-### Citation
-If your article uses this software, it means you used the libraries used by this software, please cite the following articles:
-
-> - [Rust-Bio](https://academic.oup.com/bioinformatics/article/32/3/444/1743419?login=false)
->
-> Köster, J. (2016). Rust-Bio: a fast and safe bioinformatics library. Bioinformatics, 32(3), 444-446.
+Reference: Köster, 2016. [Rust-Bio paper](https://academic.oup.com/bioinformatics/article/32/3/444/1743419). *Bioinformatics* 32(3):444–446.
