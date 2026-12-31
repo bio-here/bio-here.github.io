@@ -7,15 +7,22 @@ footer: true
 
 `seq-here` provides local file reports, concatenation and extraction. The executable is `seq-here`. Rust code imports the library as `seq_here`.
 
-[Download a release](https://github.com/bio-here/seq-here/releases) · [Source](https://github.com/bio-here/seq-here) · [Published API](https://docs.rs/seq-here) · [Report a problem](https://github.com/bio-here/seq-here/issues)
+[Download 0.2.0](https://github.com/bio-here/seq-here/releases/tag/v0.2.0) · [Source](https://github.com/bio-here/seq-here/tree/v0.2.0) · [Rust API 0.2.0](https://docs.rs/seq-here/0.2.0/seq_here/) · [Report a problem](https://github.com/bio-here/seq-here/issues)
 
-::: warning Check your version
-This guide describes the unreleased [seq-here 0.2.0 development build](https://github.com/bio-here/seq-here/tree/dev). Release 0.1.0 predates the file protections, CSV format and `try_*` interfaces below. Keep copies of your inputs when using older releases. Old text reports named `.csv` do not have the new table format.
+::: warning Migrating from 0.1.0 to 0.2.0
+Version 0.1.0 predates the file protections, CSV format and `try_*` interfaces below. Keep copies of your inputs when using older releases. Old text reports named `.csv` do not have the new table format.
 :::
 
 ## Install and check your build
 
-`cargo install seq-here` installs the published release. Run `cargo build --locked` in the source directory to try a development build instead. The examples use `seq-here` for the chosen executable. The local build is in `target/debug/`, named `seq-here.exe` on Windows.
+Install from [crates.io](https://crates.io/crates/seq-here/0.2.0) and check that the reported version is `0.2.0`:
+
+```sh
+cargo install --locked --version '=0.2.0' seq-here
+seq-here --version
+```
+
+Alternatively, download the archive for Linux x86_64, Windows x86_64 or macOS (Apple Silicon) and verify it against `SHA256SUMS` on the same release page. To build from source, run `cargo build --locked` at tag `v0.2.0`. The binary is in `target/debug/` (`seq-here.exe` on Windows).
 
 ```sh
 seq-here --help
@@ -51,7 +58,7 @@ Existing destinations are not replaced. Single-file commands treat a new path wi
 
 ## CSV reference
 
-Development builds write one header row in UTF-8 comma-separated output, without terminal headings or summaries. Each row identifies its source in `file`. Use a CSV reader for quoted fields and embedded newlines rather than splitting on commas.
+Version 0.2.0 writes one header row in UTF-8 comma-separated output, without terminal headings or summaries. Each row identifies its source in `file`. Use a CSV reader for quoted fields and embedded newlines rather than splitting on commas.
 
 | Subcommand | Columns in order | Row meaning |
 | --- | --- | --- |
@@ -65,7 +72,7 @@ Development builds write one header row in UTF-8 comma-separated output, without
 
 ## Handle failures in Rust
 
-With the development version of `seq-here` as a dependency, use the fallible `try_*` file APIs that return `std::io::Result`. This example uses the same inputs as the command above but writes a different file.
+With `seq-here` 0.2.0 as a dependency, use the fallible `try_*` file APIs that return `std::io::Result`. This example uses the same inputs as the command above but writes a different file.
 
 ```rust
 use seq_here::process::ConvertCombine;
@@ -81,6 +88,6 @@ If the error kind is `AlreadyExists`, choose an unused path before retrying. Leg
 
 ## License and support
 
-The software uses the [MIT license](https://github.com/bio-here/seq-here/blob/main/LICENSE). When filing an issue, include the release or commit, operating system and a redacted command and error message. Numbered text files are enough to demonstrate a merge issue. Keep your research files private.
+The software uses the [MIT license](https://github.com/bio-here/seq-here/blob/v0.2.0/LICENSE). When filing an issue, include the release or commit, operating system and a redacted command and error message. Numbered text files are enough to demonstrate a merge issue. Keep your research files private.
 
 Reference: Köster, 2016. [Rust-Bio paper](https://academic.oup.com/bioinformatics/article/32/3/444/1743419). *Bioinformatics* 32(3):444–446.

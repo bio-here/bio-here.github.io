@@ -7,15 +7,22 @@ footer: true
 
 `placecare` 可以在本地查阅 PLACE 植物顺式调控元件数据库，也提供模式匹配和 Rust 库。匹配记录只说明符合数据库中的模式，不能证明实际调控功能。
 
-[下载发行版](https://github.com/bio-here/placecare/releases) · [源码](https://github.com/bio-here/placecare) · [已发布 API](https://docs.rs/placecare) · [反馈问题](https://github.com/bio-here/placecare/issues)
+[下载 2.0.0](https://github.com/bio-here/placecare/releases/tag/v2.0.0) · [源码](https://github.com/bio-here/placecare/tree/v2.0.0) · [Rust API 2.0.0](https://docs.rs/placecare/2.0.0/placecare/) · [反馈问题](https://github.com/bio-here/placecare/issues)
 
-::: warning 版本提示
-本页介绍 [placecare 2.0.0 开发版](https://github.com/bio-here/placecare/tree/dev)，尚未发行。已发布的 1.1.0 不包含本轮修复。旧版请显式选择查询方式和输出方式，别依赖默认打印、双输出或防覆盖保护。先用 `placecare query --help` 核对本机选项。
+::: warning 从 1.1.0 迁移到 2.0.0
+1.1.0 与 2.0.0 的默认查询和输出行为不同。旧版请显式选择查询方式和输出方式，别依赖默认打印、双输出或防覆盖保护。先用 `placecare query --help` 核对本机选项。
 :::
 
 ## 安装和首次查询
 
-`cargo install placecare` 安装 crates.io 已发布版本。要试用维护版，在对应源码目录执行 `cargo build --locked`。以下示例用 `placecare` 表示选定的程序。开发版程序在 `target/debug/` 下，Windows 文件名为 `placecare.exe`。
+从 [crates.io](https://crates.io/crates/placecare/2.0.0) 安装正式版，并确认版本号为 `2.0.0`：
+
+```sh
+cargo install --locked --version '=2.0.0' placecare
+placecare --version
+```
+
+也可从上方发行页下载 Linux x86_64、Windows x86_64 或 macOS（Apple Silicon）的压缩包，用同页的 `SHA256SUMS` 核对文件。若从源码构建，请在 `v2.0.0` 标签下运行 `cargo build --locked`。程序位于 `target/debug/`，Windows 文件名为 `placecare.exe`。
 
 按 ID 和登录号（AC）分别查询同一条记录：
 
@@ -28,7 +35,7 @@ placecare query -a -s S000023 -p
 
 ## 查询和输出约定
 
-维护版要求 `-i` 和 `-s` 二选一。`query` 默认按 ID 查询，`-q` 明确选 ID，`-a` 选 AC，两者互斥。
+2.0.0 要求 `-i` 和 `-s` 二选一。`query` 默认按 ID 查询，`-q` 明确选 ID，`-a` 选 AC，两者互斥。
 
 | 目的 | 选项 |
 | --- | --- |
@@ -46,7 +53,7 @@ placecare query -q -s AS1CAMV -p -w -o entry.txt
 
 ## 读懂结果和旧格式
 
-`query` 返回数据库记录。`search` 的结果另含每个输入的计数和明细。旧版本可能按输入重复表头，并在每行末尾多出一个制表符。维护版在计数后共用一个九列表头，不再附加末尾空列。这是文本报告，不是单一的 CSV 表格。
+`query` 返回数据库记录。`search` 的结果另含每个输入的计数和明细。旧版本可能按输入重复表头，并在每行末尾多出一个制表符。2.0.0 在计数后共用一个九列表头，不再附加末尾空列。这是文本报告，不是单一的 CSV 表格。
 
 | 明细字段 | 含义 |
 | --- | --- |
@@ -70,15 +77,17 @@ fn main() {
 }
 ```
 
-需要处理读取失败时，使用 `placecare::io::RecordDesc::try_from_file` 等返回 `Result` 的入口。旧的 `from_*` 方法遇错可能 panic。维护版的接口以本地 `cargo doc --no-deps` 为准。线上 API 对应已发布的 crate。
+需要处理读取失败时，使用 `placecare::io::RecordDesc::try_from_file` 等返回 `Result` 的入口。旧的 `from_*` 方法遇错可能 panic。线上 API 对应 2.0.0，也可在对应源码目录运行 `cargo doc --no-deps` 生成本地文档。
 
 ## 数据来源与许可
 
-维护版的 `placecare --data-info` 可离线查看署名、快照摘要和软件许可。摘要标识原始文本，统一换行后计算，不是可执行文件的校验值。
+2.0.0 的 `placecare --data-info` 可离线查看署名、快照摘要和软件许可。摘要标识原始文本，统一换行后计算，不是可执行文件的校验值。
 
-软件代码使用 [MIT 许可](https://github.com/bio-here/placecare/blob/main/LICENSE)。原始文本取自 [PLACE 归档](https://dbarchive.biosciencedbc.jp/en/place/data-3.html) 的 `place.seq`。Bio-Here 整理文本、建立索引并将数据库嵌入程序。原文及派生数据适用 [CC BY-SA 2.1 Japan](https://dbarchive.biosciencedbc.jp/en/place/lic.html)。再分发数据时保留以下署名和许可链接，并说明改动。
+软件代码使用 [MIT 许可](https://github.com/bio-here/placecare/blob/v2.0.0/LICENSE)。原始文本取自 [PLACE 归档](https://dbarchive.biosciencedbc.jp/en/place/data-3.html) 的 `place.seq`。Bio-Here 整理文本、建立索引并将数据库嵌入程序。原文及派生数据适用 [CC BY-SA 2.1 Japan](https://dbarchive.biosciencedbc.jp/en/place/lic.html)。再分发数据时保留以下署名和许可链接，并说明改动。
 
 > PLACE © National Institute of Agrobiological Sciences licensed under CC Attribution-Share Alike 2.1 Japan
+
+同一署名和数据许可也适用于 `v0.1`、`v1.0.0` 和 `v1.1.0` 源码中嵌入的 PLACE 数据库。引用旧版本时，请勿套用 2.0.0 的快照摘要。
 
 ## 引用与反馈
 

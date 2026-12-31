@@ -1,6 +1,6 @@
 # Docs
 
-These guides cover the unreleased **placecare 2.0.0** and **seq-here 0.2.0** builds. The published versions, placecare 1.1.0 and seq-here 0.1.0, predate these output and file safety changes. Check your installed version’s `--help` for supported options.
+These guides cover **placecare 2.0.0** and **seq-here 0.2.0**, released on GitHub and crates.io on 2026-12-31. Output and file protections differ in placecare 1.1.0 and seq-here 0.1.0. Check `--version` for the installed version and `--help` for supported options.
 
 ## Get started
 

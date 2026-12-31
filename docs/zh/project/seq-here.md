@@ -7,15 +7,22 @@ footer: true
 
 `seq-here` 提供本地文件报告、合并和提取功能。命令行名称为 `seq-here`，Rust 库导入名为 `seq_here`。
 
-[下载发行版](https://github.com/bio-here/seq-here/releases) · [源码](https://github.com/bio-here/seq-here) · [已发布 API](https://docs.rs/seq-here) · [反馈问题](https://github.com/bio-here/seq-here/issues)
+[下载 0.2.0](https://github.com/bio-here/seq-here/releases/tag/v0.2.0) · [源码](https://github.com/bio-here/seq-here/tree/v0.2.0) · [Rust API 0.2.0](https://docs.rs/seq-here/0.2.0/seq_here/) · [反馈问题](https://github.com/bio-here/seq-here/issues)
 
-::: warning 版本提示
-本页介绍 [seq-here 0.2.0 开发版](https://github.com/bio-here/seq-here/tree/dev)，尚未发行。已发布的 0.1.0 不具备下述完整的文件保护、CSV 格式和 `try_*` 接口。旧版操作前请保留输入副本。不要把旧版带 `.csv` 扩展名的文本当作新版表格。
+::: warning 从 0.1.0 迁移到 0.2.0
+0.1.0 不具备下述完整的文件保护、CSV 格式和 `try_*` 接口。旧版操作前请保留输入副本。不要把旧版带 `.csv` 扩展名的文本当作新版表格。
 :::
 
 ## 安装与检查
 
-`cargo install seq-here` 安装已发布版本。在对应源码目录执行 `cargo build --locked` 可构建开发版。下面用 `seq-here` 表示选定的程序，源码版位于 `target/debug/`，Windows 文件名为 `seq-here.exe`。
+从 [crates.io](https://crates.io/crates/seq-here/0.2.0) 安装正式版，并确认版本号为 `0.2.0`：
+
+```sh
+cargo install --locked --version '=0.2.0' seq-here
+seq-here --version
+```
+
+也可从上方发行页下载 Linux x86_64、Windows x86_64 或 macOS（Apple Silicon）的压缩包，用同页的 `SHA256SUMS` 核对文件。若从源码构建，请在 `v0.2.0` 标签下运行 `cargo build --locked`。程序位于 `target/debug/`，Windows 文件名为 `seq-here.exe`。
 
 ```sh
 seq-here --help
@@ -51,7 +58,7 @@ seq-here process combine first.txt,second.txt -o combined.txt
 
 ## CSV 字段
 
-维护版将表头写入第一行。表格使用 UTF-8 和逗号分隔，不附终端标题和小计。每个输入文件的行都带有 `file` 字段。用 CSV 读取器解析引号和字段内换行，不要按逗号直接切割。
+0.2.0 将表头写入第一行。表格使用 UTF-8 和逗号分隔，不附终端标题和小计。每个输入文件的行都带有 `file` 字段。用 CSV 读取器解析引号和字段内换行，不要按逗号直接切割。
 
 | 子命令 | 列名，按文件顺序 | 每行表示 |
 | --- | --- | --- |
@@ -65,7 +72,7 @@ seq-here process combine first.txt,second.txt -o combined.txt
 
 ## 在 Rust 中处理失败
 
-在使用维护版 `seq-here` 依赖的项目里，优先调用返回 `std::io::Result` 的 `try_*` 文件接口。以下示例与命令行示例使用相同的输入，输出到另一个新文件。
+在依赖 `seq-here` 0.2.0 的项目里，优先调用返回 `std::io::Result` 的 `try_*` 文件接口。以下示例与命令行示例使用相同的输入，输出到另一个新文件。
 
 ```rust
 use seq_here::process::ConvertCombine;
@@ -81,6 +88,6 @@ fn main() -> io::Result<()> {
 
 ## 许可与反馈
 
-软件使用 [MIT 许可](https://github.com/bio-here/seq-here/blob/main/LICENSE)。反馈时请附程序版本或提交、操作系统、已脱敏的命令与错误信息。文件合并问题可以用普通编号文本复现，不必上传原始研究文件。
+软件使用 [MIT 许可](https://github.com/bio-here/seq-here/blob/v0.2.0/LICENSE)。反馈时请附程序版本或提交、操作系统、已脱敏的命令与错误信息。文件合并问题可以用普通编号文本复现，不必上传原始研究文件。
 
 参考文献：Köster，2016。[Rust-Bio 论文](https://academic.oup.com/bioinformatics/article/32/3/444/1743419)，*Bioinformatics* 32(3):444–446。

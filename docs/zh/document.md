@@ -1,6 +1,6 @@
 # 文档
 
-两份手册对应尚未发行的 **placecare 2.0.0** 和 **seq-here 0.2.0**。已发布的 placecare 1.1.0 和 seq-here 0.1.0 尚未包含手册中的输出和文件保护改动。可用选项请查看本机版本的 `--help`。
+本手册对应 2026-12-31 在 GitHub 和 crates.io 发布的正式版 **placecare 2.0.0** 和 **seq-here 0.2.0**。旧版 placecare 1.1.0 和 seq-here 0.1.0 的输出方式和文件保护机制有所不同。请用 `--version` 核对版本，用 `--help` 查看可用选项。
 
 ## 开始使用
 
