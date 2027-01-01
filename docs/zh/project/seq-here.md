@@ -9,6 +9,14 @@ footer: true
 
 [下载 0.2.0](https://github.com/bio-here/seq-here/releases/tag/v0.2.0) · [源码](https://github.com/bio-here/seq-here/tree/v0.2.0) · [Rust API 0.2.0](https://docs.rs/seq-here/0.2.0/seq_here/) · [反馈问题](https://github.com/bio-here/seq-here/issues)
 
+::: danger 0.2.0 已知问题：混合格式输出
+`extract segment` 将不同格式的输入写入同一个文件时，可能损坏记录。即使发生损坏，程序也可能正常退出且不报错。
+
+请为不同格式分别指定输出文件。如果以前生成过混合格式的输出，请按格式分别生成结果，重新核验旧文件。
+
+此问题不影响 `process combine`。计划在下一版本中修复。
+:::
+
 ::: warning 从 0.1.0 迁移到 0.2.0
 0.1.0 不具备下述完整的文件保护、CSV 格式和 `try_*` 接口。旧版操作前请保留输入副本。不要把旧版带 `.csv` 扩展名的文本当作新版表格。
 :::

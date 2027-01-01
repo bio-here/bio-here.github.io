@@ -9,6 +9,14 @@ footer: true
 
 [Download 0.2.0](https://github.com/bio-here/seq-here/releases/tag/v0.2.0) · [Source](https://github.com/bio-here/seq-here/tree/v0.2.0) · [Rust API 0.2.0](https://docs.rs/seq-here/0.2.0/seq_here/) · [Report a problem](https://github.com/bio-here/seq-here/issues)
 
+::: danger Known issue in 0.2.0: mixed-format output
+`extract segment` can corrupt records when it writes different input formats to the same file. The command can exit successfully without reporting an error.
+
+Use a separate output file for each input format. Check any previous mixed-format results against independently generated single-format results.
+
+This issue does not affect `process combine`. A fix is planned for the next release.
+:::
+
 ::: warning Migrating from 0.1.0 to 0.2.0
 Version 0.1.0 predates the file protections, CSV format and `try_*` interfaces below. Keep copies of your inputs when using older releases. Old text reports named `.csv` do not have the new table format.
 :::
