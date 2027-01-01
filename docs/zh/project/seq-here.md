@@ -9,6 +9,14 @@ footer: true
 
 [下载 0.2.0](https://github.com/bio-here/seq-here/releases/tag/v0.2.0) · [源码](https://github.com/bio-here/seq-here/tree/v0.2.0) · [Rust API 0.2.0](https://docs.rs/seq-here/0.2.0/seq_here/) · [反馈问题](https://github.com/bio-here/seq-here/issues)
 
+::: danger 已知问题：GFF3 多值属性可能丢失
+`seq-here 0.2.0` 的 `extract segment` 处理 GFF3 时，即使只有一个输入文件，也可能只写出多值属性的首值，且不报告错误。
+
+按格式分开输出不能解决此问题。请保留原始文件，并直接与原始记录核对全部属性值。核验前，请勿将提取文件作为这些属性的唯一依据。
+
+`info gff`、`extract explain` 和 `process combine` 不受此属性写出问题影响。
+:::
+
 ::: danger 0.2.0 已知问题：混合格式输出
 `extract segment` 将不同格式的输入写入同一个文件时，可能损坏记录。即使发生损坏，程序也可能正常退出且不报错。
 

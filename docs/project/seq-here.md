@@ -9,6 +9,14 @@ footer: true
 
 [Download 0.2.0](https://github.com/bio-here/seq-here/releases/tag/v0.2.0) · [Source](https://github.com/bio-here/seq-here/tree/v0.2.0) · [Rust API 0.2.0](https://docs.rs/seq-here/0.2.0/seq_here/) · [Report a problem](https://github.com/bio-here/seq-here/issues)
 
+::: danger Known issue: loss of multiple GFF3 attribute values
+In `seq-here 0.2.0`, `extract segment` can silently retain only the first value of a GFF3 attribute, even with a single input file.
+
+Using a separate output per format does not prevent this loss. Keep the original files and compare all attribute values with the original records. Do not rely on extracted files as the sole source of these values until verified.
+
+This attribute-writing issue does not affect `info gff`, `extract explain`, or `process combine`.
+:::
+
 ::: danger Known issue in 0.2.0: mixed-format output
 `extract segment` can corrupt records when it writes different input formats to the same file. The command can exit successfully without reporting an error.
 
